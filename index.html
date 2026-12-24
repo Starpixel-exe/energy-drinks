@@ -31,6 +31,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fizz{z
 #pool{position:fixed;z-index:-2;left:50%;top:50%;width:max(112vh,96vw);max-width:168vh;aspect-ratio:1;border-radius:50%;translate:-50% -36%;background:var(--pool)}
 #top{height:var(--head);display:flex;align-items:center;gap:20px;padding:0 max(16px,calc((100vw - 1760px)/2 + 28px))}
 h1{font-size:clamp(17px,1.500vw,24px);line-height:1.1;white-space:nowrap;flex:1}
+#nm{display:flex;align-items:center;max-width:100%;min-height:44px;font:inherit;text-align:left;border-radius:10px}#nmW{overflow:hidden;text-overflow:ellipsis;line-height:1.5}#nmS{flex:none;white-space:pre}#nm .ic{width:17px;height:17px;margin-left:9px;color:var(--mute)}#nm:hover .ic{color:var(--pop)}#nm:disabled{cursor:default;color:inherit}#nm:disabled .ic{display:none}
 #tabs{display:flex;gap:4px;background:var(--pane);border-radius:16px;padding:5px}
 #tabs button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:6px 18px;border-radius:12px;font-weight:700;white-space:nowrap}#tabs button[aria-current]{background:var(--pop);color:var(--ink)}#tabs svg{width:20px;height:20px}
 #top i{flex:1}
@@ -103,12 +104,13 @@ h1{font-size:clamp(17px,1.500vw,24px);line-height:1.1;white-space:nowrap;flex:1}
   <symbol id="i-deck" viewBox="0 0 24 24"><rect x="8" y="4" width="11" height="15" rx="2.500"/><path d="M5 7.500v10A3.500 3.500 0 0 0 8.500 21"/></symbol>
   <symbol id="i-fridge" viewBox="0 0 24 24"><rect x="5.500" y="3" width="13" height="18" rx="2.500"/><path d="M5.500 10h13M9 6v1.500M9 13v3"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.500 19.500 5.500 15 16 4.500l3.500 3.500L9 18.500ZM13.500 7l3.500 3.500"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M7.500 8 12 3.500 16.500 8M5 12.500V18a2.500 2.500 0 0 0 2.500 2.500h9A2.500 2.500 0 0 0 19 18v-5.500"/></symbol>
   <symbol id="i-mix" viewBox="0 0 24 24"><path d="M3 7h3.500c5 0 5.500 10 10.500 10h4M3 17h3.500c1.800 0 3-1.300 4-3M13.500 9.500c.9-1.500 2-2.500 3.500-2.500h4M18.500 4.500 21 7l-2.500 2.500M18.500 14.500 21 17l-2.500 2.500"/></symbol>
   <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.500h3.500L9 6h6l1.500 2.500H20V19H4Z"/><circle cx="12" cy="13.300" r="3.300"/></symbol>
   <symbol id="i-open" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
-<header id="top"><h1>Cosmyu's energy drinks</h1>
+<header id="top"><h1><button id="nm"><span id="nmW">Cosmyu</span><span id="nmS">'s energy drinks</span><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></button></h1>
 <nav id="tabs" aria-label="Pages"><button data-t="swipe" class="ed"><svg class="ic" aria-hidden="true"><use href="#i-deck"/></svg>Swipe</button><button data-t="fridge" id="tabF"><svg class="ic" aria-hidden="true"><use href="#i-fridge"/></svg>Fridge</button><button data-t="drinks"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>All drinks</button></nav><i></i></header>
 <p id="note" role="status" hidden></p>
 <main>
@@ -170,7 +172,7 @@ dialog{border:0;padding:20px;width:min(100vw - 24px,440px);max-width:none;max-he
 #ask p{margin-top:8px}#ask .b{background:var(--stop);border-color:var(--stop);color:#2b0610}
 #sweep,#pick{width:min(100vw - 24px,1180px)}#sweep[open],#pick[open]{display:flex;flex-direction:column}#chips{overflow-y:auto;margin:10px -8px 14px;padding:0 8px;flex:1}#chips h3{margin:16px 0 8px}#chips .c{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
 #chips button{padding:8px 4px 8px;border-radius:14px;background:var(--ground);font-weight:700;font-size:13.500px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;overflow-wrap:anywhere}#chips .can{height:66px;transform-origin:50% 100%;transition:transform .18s cubic-bezier(.3,1.600,.5,1);pointer-events:none}#chips button[aria-pressed=true]{background:var(--stop);color:#2b0610}#chips button[aria-pressed=true] .can{transform:scale(1.12,.42) rotate(-3deg)}
-#sharer{width:min(100vw - 24px,640px)}#srI{display:block;width:100%;max-height:44svh;object-fit:contain;object-position:top;margin:12px 0 4px;border-radius:14px;background:var(--ground);min-height:120px;transition:opacity .2s}#srI.wait{opacity:.35}#sharer label{display:block;font-weight:700;margin:12px 0 5px}#srU{font-size:14px;color:var(--mute);text-overflow:ellipsis}#srO{margin-top:8px;font-size:14.500px}#note a{color:var(--pop)}
+#sharer{width:min(100vw - 24px,640px)}#srI{display:block;width:100%;max-height:44svh;object-fit:contain;object-position:top;margin:12px 0 4px;border-radius:14px;background:var(--ground);min-height:120px;transition:opacity .2s}#srI.wait{opacity:.35}#hi label{display:block;margin:8px 0 12px}#sharer label{display:block;font-weight:700;margin:12px 0 5px}#srU{font-size:14px;color:var(--mute);text-overflow:ellipsis}#srO{margin-top:8px;font-size:14.500px}#note a{color:var(--pop)}
 #pick .bl{margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#pick .bl button b{white-space:normal}
 #toast{position:fixed;z-index:40;left:50%;translate:-50%;top:10px;display:flex;align-items:center;gap:14px;background:var(--paper);color:#191427;padding:8px 10px 8px 18px;border-radius:14px;font-weight:700;box-shadow:0 8px 24px #0007;width:max-content;max-width:calc(100vw - 24px);min-height:48px}#toast button{flex:none;background:#191427;color:#fff;border-radius:9px;padding:6px 14px;min-height:34px}
 @media (min-width:1080px){#toast{left:28px;top:auto;bottom:26px;translate:none}}
@@ -182,7 +184,8 @@ dialog{border:0;padding:20px;width:min(100vw - 24px,440px);max-width:none;max-he
 <dialog id="pick" aria-labelledby="pkT"><h2 id="pkT">Pick a brand</h2><div class="acts2"><button class="q" id="pkM"><svg class="ic" aria-hidden="true"><use href="#i-bin"/></svg>Clear out many</button><button class="q" id="pkX">Close</button></div><div class="bl" id="bl2"></div></dialog>
 <input type="file" id="pic" accept="image/*" hidden>
 <dialog id="crop" aria-labelledby="crT"><h2 id="crT"></h2><p>Drag to line up your can, slide to zoom.</p><canvas id="cv" width="320" height="640" tabindex="0" aria-label="Your photo. Use the arrow keys to move it."></canvas><input type="range" id="cz" min="1" max="4" step=".01" value="1" aria-label="Zoom"><div class="acts2"><button class="b" id="crY">Use this photo</button><button class="q" id="crN">Cancel</button></div></dialog>
-<dialog id="sharer" aria-labelledby="srT"><h2 id="srT">Share my list</h2><img id="srI" alt="Picture of your tier list"><label for="srW">Name on the picture</label><input type="text" id="srW" maxlength="24" placeholder="Leave empty for 'My'" autocomplete="off"><div class="acts2"><button class="b" id="srL">Copy link</button><button class="q" id="srS">Save picture</button><button class="q" id="srG" hidden>Send picture</button><button class="q" id="srX">Close</button></div><label for="srU">The link shows your fridge to anyone who opens it</label><input type="text" id="srU" readonly><p id="srO">Drinks you added yourself are in the picture but not in the link.</p></dialog>
+<dialog id="hi" aria-labelledby="hiT"><form id="hiF"><h2 id="hiT">Whose fridge is this?</h2><label for="hiW">Your name goes at the top, and on any list you share.</label><input type="text" id="hiW" maxlength="25" placeholder="Your name or Twitch name" autocomplete="nickname"><div class="acts2"><button class="b" type="submit">Save my name</button><button class="q" type="button" id="hiN">Skip</button></div></form></dialog>
+<dialog id="sharer" aria-labelledby="srT"><h2 id="srT">Share my list</h2><img id="srI" alt="Picture of your tier list"><label for="srW">Your name, for the picture and the link</label><input type="text" id="srW" maxlength="25" placeholder="Leave empty to stay unnamed" autocomplete="off"><div class="acts2"><button class="b" id="srL">Copy link</button><button class="q" id="srS">Save picture</button><button class="q" id="srG" hidden>Send picture</button><button class="q" id="srX">Close</button></div><label for="srU">The link shows your fridge to anyone who opens it</label><input type="text" id="srU" readonly><p id="srO">Drinks you added yourself are in the picture but not in the link.</p></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 <script>window.SITE=true;/* Drink catalog. "# Brand | group", then "Line: flavor; flavor". A leading "-" line means no line name. "Name = what it tastes like" adds a note under the name.
    Saved ratings and deletions are keyed by the brand, line and flavor names, so don't rename existing entries; add new ones.
@@ -568,7 +571,7 @@ async function drain(id){
   delete queue[id];
 }
 const note=t=>{$('note').textContent=t||'';$('note').hidden=!t};
-function lock(msg){view=true;document.body.classList.add('view');if(msg)note(msg);if(S.tab==='swipe')go('fridge');else draw()}
+function lock(msg){view=true;$('nm').disabled=true;document.body.classList.add('view');if(msg)note(msg);if(S.tab==='swipe')go('fridge');else draw()}
 
 /* ---- the 5 star slider ---- */
 const PT='M0-27C1.500-27 3-26 3.700-24.500L10-11.300 24.500-9.200C27.800-8.700 29-4.800 26.700-2.600L16.200 7.700 18.700 22.200C19.200 25.400 15.800 27.800 13 26.300L0 19.500-13 26.300C-15.800 27.800-19.200 25.400-18.700 22.200L-16.200 7.700-26.700-2.600C-29-4.800-27.800-8.700-24.500-9.200L-10-11.300-3.700-24.500C-3-26-1.500-27 0-27Z';
@@ -886,7 +889,7 @@ async function copyText(t,done){
   const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?done:'Copying is blocked here')}
 $('copy').onclick=()=>{const a=rated();let hi=9;copyText(listTitle()+"\n"+TIERS.map(([L,lo])=>{const r=a.filter(x=>x.v>=lo&&x.v<hi);hi=lo;return r.length?`\n${L} tier\n`+r.map(x=>`${x.v} ${x.b.name} ${x.f.name}`).join('\n'):''}).filter(Boolean).join('\n'),'Tier list copied')};
 
-/* ---- sharing. A link holds only stars, packed by each drink's place in catalog.js: no names or typed text, so a link can't show anything rude ---- */
+/* ---- sharing. A link holds the stars, packed by each drink's place in catalog.js, and the name its owner chose ---- */
 const HOME='https://starpixel-exe.github.io/energy-drinks/',B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 function pack(){
   let o='001';const g=n=>{const t=n.toString(2);o+='0'.repeat(t.length-1)+t},v={};for(const x of rated())v[x.b.id+'/'+x.f.id]=x.v;
@@ -903,7 +906,19 @@ function unpack(s){
     return Object.keys(d).length?d:null;
   }catch(e){return null}
 }
-let who=SITE?'':'Cosmyu';try{who=localStorage.getItem('cosmyu-energy-name')??who}catch(e){}
+/* ---- names: letters, numbers and simple marks only, as long as a Twitch name ---- */
+const NAME='cosmyu-energy-name',clean=t=>[...String(t||'').normalize('NFC').replace(/[^\p{L}\p{N}\p{M} _.-]/gu,'').replace(/(\p{M}{2})\p{M}+/gu,'$1').replace(/\s+/g,' ').trim()].slice(0,25).join('').trim();
+let who=SITE?'':'Cosmyu',asked=true;try{const n=localStorage.getItem(NAME);asked=n!==null;if(asked)who=clean(n)}catch(e){}
+function showName(){
+  $('nmW').textContent=who||(guest?'A shared':'My');$('nmS').textContent=who?"'s energy drinks":guest?' fridge':' energy drinks';$('frT').textContent=who?who+"'s fridge":guest?'A shared fridge':'My fridge';
+  $('nm').disabled=view;$('nm').title=view?'':'Change the name';document.title=$('nm').textContent.trim();
+  const h=$('nm').parentElement;h.style.fontSize='';let z=parseFloat(getComputedStyle(h).fontSize);while(z>13&&$('nmW').scrollWidth>$('nmW').clientWidth+1)h.style.fontSize=--z+'px';
+}
+function setName(t){who=clean(t);try{localStorage.setItem(NAME,who)}catch(e){}showName()}
+function askName(){$('hiW').value=who;$('hiN').textContent=asked?'Cancel':'Skip';$('hi').showModal();$('hiW').focus()}
+$('nm').onclick=askName;$('hiF').onsubmit=e=>{e.preventDefault();asked=true;setName($('hiW').value);$('hi').close()};$('hiN').onclick=()=>$('hi').close();$('hi').onclose=()=>{if(!asked){asked=true;setName('')}};
+const shareLink=()=>HOME+'#list='+pack()+(who?'&by='+encodeURIComponent(who):'');
+document.fonts?.ready.then(()=>showName());addEventListener('resize',()=>showName());
 const listTitle=()=>(who?who+"'s":'My')+' energy drink tier list';
 const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
 async function inline(u){if(!u||u.startsWith('data:'))return u;try{const b=await(await fetch(u)).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}catch(e){return ''}}
@@ -934,19 +949,19 @@ async function picture(){
 let pic=null,picT=0,picN=0;
 async function drawPic(){const n=++picN;$('srI').classList.add('wait');try{const b=await picture();if(n!==picN)return;pic=b;const r=new FileReader();await new Promise(k=>{r.onload=k;r.readAsDataURL(b)});if(n!==picN)return;$('srI').src=r.result;$('srI').classList.remove('wait');$('srG').hidden=!canSend();$('srS').disabled=false}catch(e){if(n===picN){$('srI').hidden=true;$('srS').disabled=true}}}
 const picFile=()=>new File([pic],'energy-drink-tier-list.png',{type:'image/png'}),canSend=()=>{try{return matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[picFile()]})}catch(e){return false}};
-$('share').onclick=()=>{const own=rated().some(x=>x.b.g==='own'||x.f.line==='Added by you');$('srU').value=HOME+'#list='+pack();$('srW').value=who;$('srO').hidden=!own;$('srI').hidden=false;$('srS').disabled=true;$('srG').hidden=true;$('sharer').showModal();$('srL').focus();drawPic()};
-$('srW').oninput=e=>{who=e.target.value.trim();try{localStorage.setItem('cosmyu-energy-name',who)}catch(x){}clearTimeout(picT);picT=setTimeout(drawPic,350)};
+$('share').onclick=()=>{const own=rated().some(x=>x.b.g==='own'||x.f.line==='Added by you');$('srU').value=shareLink();$('srW').value=who;$('srO').hidden=!own;$('srI').hidden=false;$('srS').disabled=true;$('srG').hidden=true;$('sharer').showModal();$('srL').focus();drawPic()};
+$('srW').oninput=e=>{setName(e.target.value);$('srU').value=shareLink();clearTimeout(picT);picT=setTimeout(drawPic,350)};
 $('srU').onclick=e=>e.target.select();
 $('srL').onclick=async()=>{const t=$('srU').value;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){$('srU').select();try{ok=document.execCommand('copy')}catch(x){}}$('srL').textContent=ok?'Link copied':'Copy it from the box';setTimeout(()=>$('srL').textContent='Copy link',2200)};
 $('srS').onclick=()=>{if(!pic)return;const a=document.createElement('a'),u=URL.createObjectURL(pic);a.href=u;a.download='energy-drink-tier-list.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000)};
 $('srG').onclick=async()=>{try{await navigator.share({files:[picFile()],text:$('srU').value})}catch(e){}};
 $('srX').onclick=()=>$('sharer').close();
 $('mine').onclick=()=>{location.href=location.pathname};
-const linked=()=>SITE&&/^#list=([\w-]{2,6000})$/.exec(location.hash);
+const linked=()=>SITE&&/^#list=([\w-]{2,6000})(?:&by=([^&]{0,400}))?$/.exec(location.hash);
 function visit(){
   const m=linked();if(!m)return false;const d=unpack(m[1]);if(!d){setTimeout(()=>note("That shared link doesn't work. It may have been cut short."));return false}
   let own=false;try{own=Object.values(JSON.parse(localStorage.getItem(LS))||{}).some(x=>x&&Object.values(x.r||{}).some(Boolean))}catch(e){}
-  guest=true;view=true;D=d;S.f='done';document.body.classList.add('view','guest');$('frT').textContent='A shared fridge';$('mine').hidden=false;$('mine').textContent=own?'Back to my fridge':'Make my own list';live();return true;
+  guest=true;view=true;D=d;S.f='done';document.body.classList.add('view','guest');who='';try{who=clean(decodeURIComponent(m[2]||''))}catch(e){}showName();$('mine').hidden=false;$('mine').textContent=own?'Back to my fridge':'Make my own list';live();return true;
 }
 $('movesay').textContent=SITE?'Your ratings are saved in this browser only. Get your code here, then load it on the other device.':'Your ratings already follow your Claude account. Use a code to bring them to or from the Google Site version.';
 $('cGet').onclick=()=>{$('code').value=JSON.stringify(D,(k,v)=>k==='p'&&v&&typeof v==='object'?undefined:v);$('code').select();copyText($('code').value,'Code copied')};
@@ -992,7 +1007,7 @@ async function boot(){
   },()=>{clearTimeout(slow);note('Lost the connection to your saved ratings. Reload to keep going.');if(!ready){view=true;live()}});
 }
 function start(h){h=h||{};for(const k of ['b','mix','q','f','open','cur'])if(h[k]!==undefined)S[k]=h[k];$('q').value=S.q||'';if(h.add)$('newB').value=h.add;
-  const k=location.hash.slice(1);go(['swipe','fridge','drinks'].includes(k)?k:h.tab||'swipe',1);if(!visit())boot();else go('fridge',1)}
+  const k=location.hash.slice(1);go(['swipe','fridge','drinks'].includes(k)?k:h.tab||'swipe',1);if(!visit()){showName();boot();if(SITE&&!asked)askName()}else go('fridge',1)}
 const hot=window.claude?.hot;if(!SITE&&hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script>
